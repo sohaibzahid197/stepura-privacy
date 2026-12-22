@@ -28,11 +28,11 @@
     </div>
     <a class="back" href="index.html">&larr; Back to Home</a>
     <div class="container">
-        <p class="updated"><strong>Last Updated:</strong> July 12, 2026</p>
-        <p class="updated"><strong>Effective Date:</strong> July 12, 2026</p>
+        <p class="updated"><strong>Last Updated:</strong> December 23, 2026</p>
+        <p class="updated"><strong>Effective Date:</strong> December 23, 2026</p>
 
         <div class="highlight">
-            <strong>Summary:</strong> Stepura does NOT collect, sell, or share your personal data. Your profile, steps, workouts and GPS routes are stored on your device only. We have no servers, no accounts, and no ads. The only network use is loading map tiles from Mapbox when you view a map.
+            <strong>Summary:</strong> Stepura does NOT collect, sell, or share your personal data. Your profile, steps, workouts and GPS routes are stored on your device. We have no servers, no accounts, and no ads. A small progress file (streak, badges, routes and postcards) can be backed up to your own Google account or iCloud, which we cannot see. Maps load from Mapbox when you view a map.
         </div>
 
         <h2>1. Introduction</h2>
@@ -43,7 +43,7 @@
         <p>Stepura is designed with your privacy as a priority. We want to be transparent:</p>
         <ul>
             <li>We do <strong>NOT</strong> collect any personal information</li>
-            <li>We do <strong>NOT</strong> upload your fitness data to any server</li>
+            <li>We do <strong>NOT</strong> upload your fitness data to any server of ours</li>
             <li>We do <strong>NOT</strong> use analytics or tracking services</li>
             <li>We do <strong>NOT</strong> use advertising SDKs or ad networks</li>
             <li>We do <strong>NOT</strong> sell or share any data with third parties</li>
@@ -52,7 +52,7 @@
         </ul>
 
         <h2>3. Information Stored Locally on Your Device</h2>
-        <p>To provide the app's functionality, Stepura stores the following information <strong>locally on your device only</strong> using the device's internal storage (AsyncStorage):</p>
+        <p>To provide the app's functionality, Stepura stores the following information <strong>locally on your device</strong> using the device's internal storage (AsyncStorage):</p>
 
         <h3>3.1 Profile Information</h3>
         <ul>
@@ -95,7 +95,7 @@
         </ul>
 
         <div class="highlight">
-            <strong>Important:</strong> All data listed above is stored exclusively on your device. It never leaves your phone. We cannot access, view, or retrieve this data in any way.
+            <strong>Important:</strong> All data listed above is stored on your device. The only part that can leave it is the small progress backup described in section 3.8, which goes to your own Google account or iCloud and not to us. We cannot access, view, or retrieve this data in any way.
         </div>
 
         <h3>3.6 Apple Health Data (iOS only)</h3>
@@ -112,6 +112,18 @@
             <li>Purchases are processed entirely by Apple or Google. Stepura never receives, sees or stores your name, card number, billing address, or any other payment information.</li>
         </ul>
 
+        <h3>3.8 Progress Backup</h3>
+        <p>Stepura saves one small file with your streak, badges, routes (including how far along each route you are) and postcards, so your progress can return on a new phone.</p>
+        <ul>
+            <li><strong>Android:</strong> Android's own backup may copy this file to your Google account, if backup is turned on in your device settings.</li>
+            <li><strong>iPhone:</strong> the file may be saved in your own iCloud, if you are signed in to iCloud.</li>
+        </ul>
+        <p>The file does not contain your steps, weight, age or GPS maps. We cannot see it. "Delete my data" in the App's Settings removes it.</p>
+        <p>On iPhone, versions up to 1.2.7 could also save daily totals (steps, distance, calories and active time) in your own iCloud. Version 1.3.0 no longer does this and replaces the older file.</p>
+
+        <h3>3.9 Checkpoint Alerts and Widget</h3>
+        <p>Alerts for reaching a stop on your route, and the steps on the home screen widget, are worked out on your phone, also while the App is closed. No location or step data is sent to us.</p>
+
         <h2>4. Device Permissions</h2>
         <h3>4.1 Android</h3>
         <p>Stepura requests the following Android permissions:</p>
@@ -119,10 +131,10 @@
             <li><strong>ACTIVITY_RECOGNITION</strong> — Required to access the device's step counter sensor. This is the core functionality of the app. Without this permission, step counting will not work.</li>
             <li><strong>ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION</strong> — Used only while you actively record a workout, to draw your route on the map and measure distance. Stepura never requests background location, and location is never collected when you are not recording.</li>
             <li><strong>FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION</strong> — Keeps an active workout recording running reliably (with a visible notification) if you switch apps or turn off the screen during a session you started.</li>
-            <li><strong>POST_NOTIFICATIONS</strong> — Used to show optional daily reminders, streak warnings, and the active-workout notification. You can decline this and the app still works.</li>
+            <li><strong>POST_NOTIFICATIONS</strong> — Used to show optional daily reminders, streak warnings, checkpoint alerts, and the active-workout notification. You can decline this and the app still works.</li>
             <li><strong>SCHEDULE_EXACT_ALARM</strong> — Optional. Only used if you enable "Precise timing" for reminders so they arrive at the exact minute even in battery saver.</li>
-            <li><strong>INTERNET</strong> — Used to download map tiles from Mapbox when a map is on screen. No fitness or personal data is transmitted.</li>
-            <li><strong>RECEIVE_BOOT_COMPLETED</strong> — Allows the step counter to properly reset its baseline when the device restarts, ensuring accurate daily step counts.</li>
+            <li><strong>INTERNET</strong> — Used to download map tiles from Mapbox when a map is on screen. Your fitness and profile data is not sent with these requests.</li>
+            <li><strong>RECEIVE_BOOT_COMPLETED</strong> — Allows the step counter to properly reset its baseline when the device restarts, ensuring accurate daily step counts, and restarts the home screen widget update.</li>
         </ul>
 
         <h3>4.2 iOS</h3>
@@ -131,38 +143,38 @@
             <li><strong>Motion &amp; Fitness</strong> &mdash; Required to read step data from the device's motion sensor. This is the core functionality of the App. Without it, step counting will not work.</li>
             <li><strong>Health</strong> &mdash; Optional. Read-only access to your step count in Apple Health, so Stepura's figure matches the Health app and your existing history can be shown. See section 3.6.</li>
             <li><strong>Location (While Using the App)</strong> &mdash; Used only while you are actively recording a workout, to draw your route and measure distance. Stepura never requests "Always" location access, and never collects location when you are not recording.</li>
-            <li><strong>Notifications</strong> &mdash; Optional. Used for daily reminders and streak warnings. You can decline and the App still works.</li>
+            <li><strong>Notifications</strong> &mdash; Optional. Used for daily reminders, streak warnings and checkpoint alerts. You can decline and the App still works.</li>
             <li><strong>Photos (Add Only)</strong> &mdash; Optional. Used only if you choose to save a shared image to your photo library. Stepura cannot read your photo library.</li>
         </ul>
 
         <h2>5. Data Security</h2>
-        <p>Since all data is stored locally on your device:</p>
+        <p>Your data is stored on your device, and we have no servers:</p>
         <ul>
             <li>Your data is protected by your device's built-in security (PIN, fingerprint, face unlock)</li>
-            <li>Your fitness and personal data is never transmitted over the internet, eliminating the risk of interception</li>
-            <li>No cloud storage means no risk of server breaches</li>
+            <li>Your steps, weight, age and GPS routes are never sent to us</li>
+            <li>The progress backup (section 3.8) is held by Google or Apple in your own account, under their security</li>
         </ul>
 
         <h2>6. Data Deletion</h2>
         <p>You have full control over your data at all times:</p>
         <ul>
             <li><strong>Clear app data:</strong> Go to your device Settings &rarr; Apps &rarr; Stepura &rarr; Storage &rarr; Clear Data. This permanently deletes all app data.</li>
-            <li><strong>Uninstall the app:</strong> Uninstalling Stepura automatically removes all stored data from your device.</li>
+            <li><strong>Uninstall the app:</strong> Uninstalling Stepura automatically removes all stored data from your device. The progress backup in your Google account or iCloud can remain, so that your progress returns if you install the App again.</li>
         </ul>
-        <p>Since we have no servers or backups, once data is deleted from your device, it cannot be recovered by anyone.</p>
+        <p>To remove everything, including the progress backup, use "Delete my data" in the App's Settings before you uninstall. We have no servers, so we cannot recover deleted data for you.</p>
 
         <h2>7. Children's Privacy</h2>
         <p>Stepura is not directed at children under the age of 13. We do not knowingly collect any information from children. The app is intended for users aged 18 and above.</p>
 
         <h2>8. Third-Party Services</h2>
-        <p>Stepura uses exactly one third-party service:</p>
+        <p>Stepura uses one third-party service of its own. Purchases and the optional progress backup are handled by your Apple or Google account:</p>
         <h3>8.1 Mapbox (Maps)</h3>
         <ul>
             <li>Map screens (workout recording, route previews, adventure maps) load map imagery from <strong>Mapbox</strong>. When a map is displayed, your device requests map tiles from Mapbox servers, which — like any internet request — includes your IP address and the map area being viewed.</li>
             <li>Your GPS routes, workouts, and profile data are <strong>never</strong> sent to Mapbox. Only standard map-tile requests are made.</li>
             <li>Mapbox's handling of these requests is described in the <a href="https://www.mapbox.com/legal/privacy" style="color: #0891b2;">Mapbox Privacy Policy</a>.</li>
         </ul>
-        <p>Beyond Mapbox map tiles, Stepura does not integrate with any analytics platforms, advertising networks, or social media SDKs, and operates offline.</p>
+        <p>Beyond Mapbox map tiles, Stepura does not integrate with any analytics platforms, advertising networks, or social media SDKs. Apart from maps, purchases and the progress backup, the App works offline.</p>
 
         <h2>9. Changes to This Privacy Policy</h2>
         <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated "Last Updated" date. We encourage you to review this page periodically.</p>
